@@ -1,0 +1,97 @@
+   10 open 1,8,8,"input,s,r"
+   20 fs=-1 : rem full size grid (slow!)
+   30 gosub 1000
+   40 print "part 1:";result
+   50 end
+
+ 1000 rem main
+ 1001 rem (in: open file on channel 1)
+ 1002 rem (out: result has num squares)
+ 1010 for i=0 to 7: b%(i)=2^i: next i
+ 1020 base=49152 : x=0 : y=0
+ 1030 xmax=9: ymax=9
+ 1035 if fs then xmax=142:ymax=142
+ 1040 xbytes=int((xmax/8)+0.9)
+ 1050 def fn tree(zz) = (peek(base+ y*xbytes +int(x/8)) and b%(x and 7)) > 0
+ 1060 for i=base to base+xbytes*ymax: poke i,0: next
+ 1070 rem read input
+ 1080 input#1, a$, a2$: eof=st=64
+ 1085 a$=a$+a2$
+ 1090 chunk=0 : cnum=0 : x=0
+ 1100 for i=0 to 7
+ 1110 c$=mid$(a$,x+1,1) : x=x+1
+ 1120 if c$="#" then chunk=chunk or b%(i)
+ 1130 if x>len(a$) then i=7
+ 1140 if i=7 then poke base+y*xbytes+cnum, chunk : chunk=0 : cnum=cnum+1
+ 1150 next i
+ 1160 if x<=len(a$) goto 1100
+ 1170 y=y+1 : x=0
+ 1180 if not(eof) goto 1080
+ 1190 close 1
+ 1200 rem find squares
+ 1210 for row=0 to ymax-1
+ 1220 for col=0 to xmax-1
+ 1230 x=col : y=row
+ 1240 if not(fn tree(.)) goto 1420
+ 1250 for x2=col+1 to xmax
+ 1260 x=x2 : y=row
+ 1265 if not(fn tree(.)) goto 1410
+ 1270 dist=x2-col
+ 1280 if row+dist > ymax goto 1410
+ 1290 y=row+dist
+ 1295 if not(fn tree(.)) goto 1410
+ 1300 x=col
+ 1305 if not(fn tree(.)) goto 1410
+ 1400 result=result+1 : rem square!
+ 1410 next x2
+ 1420 next col
+ 1430 next row
+ 2000 return
+50000 rem test suite
+50010 clr: tn$="single": te=1
+50020 td$(0)="#.###,"
+50030 td$(1)=".##.#,"
+50040 td$(2)="##.##,"
+50050 td$(3)=".#.#.,"
+50060 td$(4)=".##.#,"
+50070 gosub 60000
+50110 clr: tn$="double": te=2
+50120 td$(0)="#,...#"
+50130 td$(1)=".,...."
+50140 td$(2)=".,.#.#"
+50150 td$(3)=".,...."
+50160 td$(4)="#,.#.#"
+50170 gosub 60000
+50210 clr: tn$="packed": te=30
+50220 td$(0)="###,##"
+50230 td$(1)="###,##"
+50240 td$(2)="###,##"
+50250 td$(3)="###,##"
+50260 td$(4)="###,##"
+50270 gosub 60000
+50305 rem lines can be split for reading
+50310 clr: tn$="stitch": te=2
+50320 td$(0)="#..."
+50325 td$(1)="#"
+50330 td$(2)="...."
+50335 td$(3)="."
+50340 td$(4)="..#."
+50345 td$(5)="#"
+50350 td$(6)="...."
+50355 td$(7)="."
+50360 td$(8)="#.#."
+50365 td$(9)="#"
+50370 gosub 60000
+59999 end
+60000 rem test runner
+60010 open 15,8,15,"s0:test input":close 15
+60020 open 2,8,8,"test input,s,w"
+60030 i=0
+60040 if td$(i)="" goto 60060
+60050 print#2, td$(i): i=i+1: goto 60040
+60060 close 2
+60070 open 1,8,8,"test input,s,r"
+60080 gosub 1000
+60090 if result=te then print tn$+" {lgrn}S pass{lblu}": return
+60100 print tn$+" {lred}V fail: got";result;"expect";te;"{lblu}"
+60110 return
