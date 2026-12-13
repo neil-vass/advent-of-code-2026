@@ -3,17 +3,18 @@
    30 gosub 1000
    40 print "part 1:";result
    50 end
-
  1000 rem main
  1001 rem (in: open file on channel 1)
  1002 rem (out: result has num squares)
+ 1009 ti$="000000"
  1010 for i=0 to 7: b%(i)=2^i: next i
  1020 base=49152 : x=0 : y=0
  1030 xmax=9: ymax=9
  1035 if fs then xmax=142:ymax=142
  1040 xbytes=int((xmax/8)+0.9)
- 1050 def fn tree(zz) = (peek(base+ y*xbytes +int(x/8)) and b%(x and 7)) > 0
+ 1050 def fn tree(zz) = (peek(base+ y*xbytes+int(x/8)) and b%(x and 7)) > 0
  1060 for i=base to base+xbytes*ymax: poke i,0: next
+ 1065 print ti$;" memory zeroed"
  1070 rem read input
  1080 input#1, a$, a2$: eof=st=64
  1085 a$=a$+a2$
@@ -28,6 +29,7 @@
  1170 y=y+1 : x=0
  1180 if not(eof) goto 1080
  1190 close 1
+ 1195 print ti$;" grid loaded"
  1200 rem find squares
  1210 for row=0 to ymax-1
  1220 for col=0 to xmax-1
@@ -46,6 +48,7 @@
  1410 next x2
  1420 next col
  1430 next row
+ 1440 print ti$;" squares found"
  2000 return
 50000 rem test suite
 50010 clr: tn$="single": te=1
