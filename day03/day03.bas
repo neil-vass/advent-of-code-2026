@@ -1,3 +1,4 @@
+    9 if peek(514)=84 goto 50000 : rem test mode
    10 open 1,8,8,"input,s,r"
    20 fs=-1 : rem full size grid (slow!)
    30 gosub 1000
@@ -7,7 +8,7 @@
  1001 rem (in: open file on channel 1)
  1002 rem (out: result has num squares)
  1009 ti$="000000"
- 1010 for i=0 to 7: b%(i)=2^i: next i
+ 1010 dim b%(7): for i=0 to 7: b%(i)=2^i: next i
  1020 base=49152 : x=0 : y=0
  1030 xmax=9: ymax=9
  1035 if fs then xmax=142:ymax=142
@@ -51,7 +52,9 @@
  1440 print ti$;" squares found"
  2000 return
 50000 rem test suite
+50005 dim td$(10)
 50010 clr: tn$="single": te=1
+50015 rem dim td$(10)
 50020 td$(0)="#.###,"
 50030 td$(1)=".##.#,"
 50040 td$(2)="##.##,"
@@ -59,6 +62,7 @@
 50060 td$(4)=".##.#,"
 50070 gosub 60000
 50110 clr: tn$="double": te=2
+50115 rem dim td$(10)
 50120 td$(0)="#,...#"
 50130 td$(1)=".,...."
 50140 td$(2)=".,.#.#"
@@ -66,6 +70,7 @@
 50160 td$(4)="#,.#.#"
 50170 gosub 60000
 50210 clr: tn$="packed": te=30
+50215 rem dim td$(10)
 50220 td$(0)="###,##"
 50230 td$(1)="###,##"
 50240 td$(2)="###,##"
@@ -74,6 +79,7 @@
 50270 gosub 60000
 50305 rem lines can be split for reading
 50310 clr: tn$="stitch": te=2
+50315 rem dim td$(10)
 50320 td$(0)="#..."
 50325 td$(1)="#"
 50330 td$(2)="...."
