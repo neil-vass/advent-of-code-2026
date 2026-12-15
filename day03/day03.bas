@@ -1,3 +1,6 @@
+    1 rem@ \byte row,col,x2,dist : \word result,lo
+    2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
+    3 rem@ \byte chunk,cnum
     9 if peek(514)=84 goto 50000 : rem test mode
    10 open 1,8,8,"input,s,r"
    20 fs=-1 : rem full size grid (slow!)
@@ -7,12 +10,13 @@
  1000 rem main
  1001 rem (in: open file on channel 1)
  1002 rem (out: result has num squares)
+ 1004 x2=.:dist=.:row=.:col=.:result=.:lo=.
  1009 ti$="000000"
  1010 dim b%(7): for i=0 to 7: b%(i)=2^i: next i
  1020 base=49152 : x=0 : y=0
  1030 xmax=9: ymax=9
  1035 if fs then xmax=142:ymax=142
- 1040 xbytes=int((xmax/8)+0.9)
+ 1040 xbytes=int((xmax/8)+1)
  1050 def fn tree(zz) = (peek(base+ y*xbytes+int(x/8)) and b%(x and 7)) > 0
  1060 for i=base to base+xbytes*ymax: poke i,0: next
  1065 print ti$;" memory zeroed"
@@ -40,8 +44,8 @@
  1260 x=x2 : y=row
  1265 if not(fn tree(.)) goto 1410
  1270 dist=x2-col
- 1280 if row+dist > ymax goto 1410
- 1290 y=row+dist
+ 1280 lo=row+dist: if lo > ymax goto 1410
+ 1290 y=lo
  1295 if not(fn tree(.)) goto 1410
  1300 x=col
  1305 if not(fn tree(.)) goto 1410
