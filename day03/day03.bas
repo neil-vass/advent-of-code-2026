@@ -44,14 +44,14 @@
  1230 addr=base+row*xbytes+col/8
  1240 if (peek(addr) and b%(col and 7))=0 goto 1420
  1250 for x2=col+1 to xmax
- 1260 x=x2 : y=row
- 1265 if not(fn tree(.)) goto 1410
+ 1260 addr=base+row*xbytes+x2/8
+ 1265 if (peek(addr) and b%(x2 and 7))=0 goto 1410
  1270 dist=x2-col
  1280 lo=row+dist: if lo > ymax goto 1410
- 1290 y=lo
- 1295 if not(fn tree(.)) goto 1410
- 1300 x=col
- 1305 if not(fn tree(.)) goto 1410
+ 1290 addr=base+lo*xbytes+x2/8
+ 1295 if (peek(addr) and b%(x2 and 7))=0 goto 1410
+ 1300 addr=base+lo*xbytes+col/8
+ 1305 if (peek(addr) and b%(col and 7))=0 goto 1410
  1400 result=result+1 : rem square!
  1410 next x2
  1420 next col
