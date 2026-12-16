@@ -1,6 +1,7 @@
-    1 rem@ \byte row,col,x2,dist : \word result,lo
+    1 rem@ \byte i,row,col,x2,dist : \word result,lo
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
     3 rem@ \byte chunk,cnum
+    4 rem@ \word addr=fast
     9 if peek(514)=84 goto 50000 : rem test mode
    10 open 1,8,8,"input,s,r"
    20 fs=-1 : rem full size grid (slow!)
@@ -18,18 +19,19 @@
  1035 if fs then xmax=142:ymax=142
  1040 xbytes=int((xmax/8)+1)
  1050 def fn tree(zz) = (peek(base+ y*xbytes+int(x/8)) and b%(x and 7)) > 0
- 1060 for i=base to base+xbytes*ymax: poke i,0: next
+ 1060 for addr=base to base+xbytes*ymax: poke addr,0: next addr
  1065 print ti$;" memory zeroed"
  1070 rem read input
  1080 input#1, a$, a2$: eof=st=64
  1085 a$=a$+a2$
  1090 chunk=0 : cnum=0 : x=0
  1100 for i=0 to 7
- 1110 c$=mid$(a$,x+1,1) : x=x+1
- 1120 if c$="#" then chunk=chunk or b%(i)
- 1130 if x>len(a$) then i=7
- 1140 if i=7 then poke base+y*xbytes+cnum, chunk : chunk=0 : cnum=cnum+1
+ 1110 if x>len(a$) goto 1150
+ 1120 c$=mid$(a$,x+1,1) : x=x+1
+ 1130 if c$="#" then chunk=chunk or b%(i)
  1150 next i
+ 1151 addr=base+y*xbytes+cnum
+ 1155 poke addr, chunk : chunk=0 : cnum=cnum+1
  1160 if x<=len(a$) goto 1100
  1170 y=y+1 : x=0
  1180 if not(eof) goto 1080
