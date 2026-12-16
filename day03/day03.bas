@@ -2,6 +2,7 @@
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
     3 rem@ \byte chunk,cnum
     4 rem@ \word addr=fast
+    5 rem@ \fastfor
     9 if peek(514)=84 goto 50000 : rem test mode
    10 open 1,8,8,"input,s,r"
    20 fs=-1 : rem full size grid (slow!)
