@@ -1,6 +1,6 @@
     1 rem@ \byte i,row,col,x2,dist : \word result,lo
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
-    3 rem@ \byte chunk,cnum
+    3 rem@ \byte chunk,cnum,b%(
     4 rem@ \word addr=fast
     5 rem@ \fastfor
     9 if peek(514)=84 goto 50000 : rem test mode
@@ -41,8 +41,8 @@
  1200 rem find squares
  1210 for row=0 to ymax-1
  1220 for col=0 to xmax-1
- 1230 x=col : y=row
- 1240 if not(fn tree(.)) goto 1420
+ 1230 addr=base+row*xbytes+col/8
+ 1240 if (peek(addr) and b%(col and 7))=0 goto 1420
  1250 for x2=col+1 to xmax
  1260 x=x2 : y=row
  1265 if not(fn tree(.)) goto 1410
