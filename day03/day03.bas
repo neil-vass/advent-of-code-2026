@@ -34,7 +34,7 @@
  1120 c$=mid$(a$,x+1,1) : x=x+1
  1130 if c$="#" then chunk=chunk or b%(i)
  1150 next i
- 1151 addr=base+y*xbytes+cnum
+ 1151 addr=ya(y)+cnum
  1155 poke addr, chunk : chunk=0 : cnum=cnum+1
  1160 if x<=len(a$) goto 1100
  1170 y=y+1 : x=0
