@@ -1,4 +1,4 @@
-    1 rem@ \byte i,row,col,x2,dist : \word result,lo
+    1 rem@ \byte i,row,col,x2 : \word result,lo,limit
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
     3 rem@ \byte chunk,cnum,b%(
     4 rem@ \word addr=fast
@@ -46,11 +46,11 @@
  1220 for col=0 to xmax-1
  1230 addr=ya(row)+xa(col)
  1240 if (peek(addr) and xb(col))=0 goto 1420
- 1250 for x2=col+1 to xmax
+ 1245 limit=col+(ymax-row): if limit > xmax then limit=xmax
+ 1250 for x2=col+1 to limit
  1260 addr=ya(row)+xa(x2)
  1265 if (peek(addr) and xb(x2))=0 goto 1410
- 1270 dist=x2-col
- 1280 lo=row+dist: if lo > ymax goto 1410
+ 1280 lo=row+(x2-col)
  1290 addr=ya(lo)+xa(x2)
  1295 if (peek(addr) and xb(x2))=0 goto 1410
  1300 addr=ya(lo)+xa(col)
