@@ -31,13 +31,13 @@
  1090 chunk=0 : cnum=0 : x=0
  1095 al=len(a$)
  1100 for i=0 to 7
- 1110 if x>al goto 1150
- 1120 c$=mid$(a$,x+1,1) : x=x+1
- 1130 if c$="#" then chunk=chunk or b%(i)
+ 1110 if x=al goto 1150
+ 1120 x=x+1
+ 1130 if asc(mid$(a$,x,1))=35 then chunk=chunk or b%(i)
  1150 next i
  1151 addr=ya(y)+cnum
  1155 poke addr, chunk : chunk=0 : cnum=cnum+1
- 1160 if x<=len(a$) goto 1100
+ 1160 if x<al goto 1100
  1170 y=y+1 : x=0
  1180 if not(eof) goto 1080
  1190 close 1
