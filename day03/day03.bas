@@ -1,7 +1,7 @@
     1 rem@ \byte i,row,col,x2 : \word result,lo,limit
-    2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes
+    2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes: \boolean eof
     3 rem@ \byte chunk,cnum,b%(
-    4 rem@ \word addr=fast
+    4 rem@ \word addr=fast: \byte al=fast
     5 rem@ \fastfor
     6 rem@ \word ya(: \byte xa(,xb(
     9 if peek(514)=84 goto 50000 : rem test mode
@@ -29,8 +29,9 @@
  1080 input#1, a$, a2$: eof=st=64
  1085 a$=a$+a2$
  1090 chunk=0 : cnum=0 : x=0
+ 1095 al=len(a$)
  1100 for i=0 to 7
- 1110 if x>len(a$) goto 1150
+ 1110 if x>al goto 1150
  1120 c$=mid$(a$,x+1,1) : x=x+1
  1130 if c$="#" then chunk=chunk or b%(i)
  1150 next i
