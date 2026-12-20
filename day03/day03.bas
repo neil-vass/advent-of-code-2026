@@ -13,7 +13,7 @@
  1000 rem main
  1001 rem (in: open file on channel 1)
  1002 rem (out: result has num squares)
- 1004 x2=.:dist=.:row=.:col=.:result=.:lo=.
+ 1004 x2=.:dist=.:row=.:col=.:result=.
  1009 ti$="000000"
  1010 dim b%(7): for i=0 to 7: b%(i)=2^i: next i
  1020 base=49152 : x=0 : y=0
