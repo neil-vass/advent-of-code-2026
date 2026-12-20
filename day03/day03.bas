@@ -1,6 +1,6 @@
     1 rem@ \byte i,limit,side: \word result
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes: \boolean eof
-    3 rem@ \byte chunk,cnum,b%(
+    3 rem@ \byte chunk=fast,cnum,b%(
     4 rem@ \word addr=fast: \byte al=fast
     5 rem@ \fastfor
     6 rem@ \word ya(: \byte xa(,xb(
@@ -27,7 +27,7 @@
  1070 rem read input, find squares
  1080 input#1, a$, a2$: eof=st=64
  1085 a$=a$+a2$
- 1090 chunk=0 : cnum=0 : x=0 : tree=0
+ 1090 chunk=0 : cnum=0 : x=0
  1095 al=len(a$)
  1100 for i=0 to 7
  1110 if x>=al goto 1150
