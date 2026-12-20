@@ -1,4 +1,4 @@
-    1 rem@ \byte i,row,col,x2 : \word result,lo,limit
+    1 rem@ \byte i,limit,side: \word result
     2 rem@ \constant base: \byte x,y,xmax,ymax,xbytes: \boolean eof
     3 rem@ \byte chunk,cnum,b%(
     4 rem@ \word addr=fast: \byte al=fast
@@ -24,44 +24,35 @@
  1051 dim xa(142): for i=0 to xmax: xa(i)=i/8: next i
  1052 dim xb(142): for i=0 to xmax: xb(i)=b%(i and 7): next i
  1060 for addr=base to base+xbytes*ymax: poke addr,0: next addr
- 1065 print ti$;" memory zeroed"
- 1070 rem read input
+ 1070 rem read input, find squares
  1080 input#1, a$, a2$: eof=st=64
  1085 a$=a$+a2$
- 1090 chunk=0 : cnum=0 : x=0
+ 1090 chunk=0 : cnum=0 : x=0 : tree=0
  1095 al=len(a$)
  1100 for i=0 to 7
- 1110 if x=al goto 1150
- 1120 x=x+1
- 1130 if asc(mid$(a$,x,1))=35 then chunk=chunk or b%(i)
- 1150 next i
- 1151 addr=ya(y)+cnum
- 1155 poke addr, chunk : chunk=0 : cnum=cnum+1
+ 1110 if x>=al goto 1150
+ 1120 if asc(mid$(a$,x+1,1))<>35 goto 1150
+ 1130 chunk=chunk or b%(i)
+ 1131 addr=ya(y)+cnum: poke addr, chunk
+ 1132 if y=0 or x=0 goto 1150
+ 1133 limit=y: if y>x then limit=x
+ 1134 for side=1 to limit
+ 1135 addr=ya(y)+xa(x-side)
+ 1136 if (peek(addr) and xb(x-side))=0 goto 1145
+ 1137 addr=ya(y-side)+xa(x)
+ 1138 if (peek(addr) and xb(x))=0 goto 1145
+ 1139 addr=ya(y-side)+xa(x-side)
+ 1140 if (peek(addr) and xb(x-side))=0 goto 1145
+ 1141 result=result+1 : rem square!
+ 1145 next side
+ 1150 x=x+1: next i
+ 1155 chunk=0 : cnum=cnum+1
  1160 if x<al goto 1100
  1170 y=y+1 : x=0
  1180 if not(eof) goto 1080
  1190 close 1
- 1195 print ti$;" grid loaded"
- 1200 rem find squares
- 1210 for row=0 to ymax-1
- 1220 for col=0 to xmax-1
- 1230 addr=ya(row)+xa(col)
- 1240 if (peek(addr) and xb(col))=0 goto 1420
- 1245 limit=col+(ymax-row): if limit > xmax then limit=xmax
- 1250 for x2=col+1 to limit
- 1260 addr=ya(row)+xa(x2)
- 1265 if (peek(addr) and xb(x2))=0 goto 1410
- 1280 lo=row+(x2-col)
- 1290 addr=ya(lo)+xa(x2)
- 1295 if (peek(addr) and xb(x2))=0 goto 1410
- 1300 addr=ya(lo)+xa(col)
- 1305 if (peek(addr) and xb(col))=0 goto 1410
- 1400 result=result+1 : rem square!
- 1410 next x2
- 1420 next col
- 1430 next row
- 1440 print ti$;" squares found"
- 2000 return
+ 1195 print ti$;" squares found"
+ 1196 return
 50000 rem test suite
 50005 dim td$(10)
 50010 clr: tn$="single": te=1
