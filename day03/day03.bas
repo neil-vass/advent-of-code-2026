@@ -13,7 +13,8 @@
  1000 rem main
  1001 rem (in: open file on channel 1)
  1002 rem (out: result has num squares)
- 1004 x2=.:dist=.:row=.:col=.:result=.
+ 1003 poke 53265,peek(53265) and 239
+ 1004 x2=.:dist=.:row=.:col=.:result=.:lo=.
  1009 ti$="000000"
  1010 dim b%(7): for i=0 to 7: b%(i)=2^i: next i
  1020 base=49152 : x=0 : y=0
@@ -51,11 +52,13 @@
  1170 y=y+1 : x=0
  1180 if not(eof) goto 1080
  1190 close 1
+ 1191 poke 53265,peek(53265) or 16
  1195 print ti$;" squares found"
  1196 return
 50000 rem test suite
 50005 dim td$(10)
 50010 clr: tn$="single": te=1
+50015 rem dim td$(10)
 50020 td$(0)="#.###,"
 50030 td$(1)=".##.#,"
 50040 td$(2)="##.##,"
@@ -63,6 +66,7 @@
 50060 td$(4)=".##.#,"
 50070 gosub 60000
 50110 clr: tn$="double": te=2
+50115 rem dim td$(10)
 50120 td$(0)="#,...#"
 50130 td$(1)=".,...."
 50140 td$(2)=".,.#.#"
@@ -70,6 +74,7 @@
 50160 td$(4)="#,.#.#"
 50170 gosub 60000
 50210 clr: tn$="packed": te=30
+50215 rem dim td$(10)
 50220 td$(0)="###,##"
 50230 td$(1)="###,##"
 50240 td$(2)="###,##"
@@ -78,6 +83,7 @@
 50270 gosub 60000
 50305 rem lines can be split for reading
 50310 clr: tn$="stitch": te=2
+50315 rem dim td$(10)
 50320 td$(0)="#..."
 50325 td$(1)="#"
 50330 td$(2)="...."
